@@ -12,6 +12,9 @@ The contribution scope above is the maintainer's account; the timeline below is 
 
 ## Verifiable timeline
 
+The commit links below use the history cleaned on December 2, 2026 to remove three vendor PDFs. Application source and assets, author/committer timestamps, and commit ancestry were preserved; commit IDs changed. Vendor documents are linked from their official website.
+
+
 Dates below use the commit author timestamps in UTC+08:00. The first commit is the earliest retained repository record, not independent proof that no work existed before it.
 
 | Date | Commit | Change visible in Git |
