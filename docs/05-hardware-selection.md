@@ -2,9 +2,11 @@
 
 **相机暂定为海康机器人 MV-CS050-10GC-PRO 彩色版，从两台开始联调。** 已有基础款 M4 Mac mini、24 GB 统一内存时，优先用它做首场试点。新购专用场边主机时，建议以 M6 Mac mini、24 GB 统一内存配一块 1 TB USB 3 外置 SSD 为起点。相机实拍时的持续吞吐、峰值内存和耗电量待目标机实测。[Edge 实现状态](../edge/README.md)
 
+厂商规格书与手册通过下方原厂链接查阅，仓库不附带 PDF 副本；相关资料的版权归原厂所有。
+
 ## 相机开发基线
 
-[海康机器人原厂规格书（PDF）](hardware/MV-CS050-10GMGC-PRO-datasheet-20210115.pdf) 同时列出黑白 GM 和彩色 GC 两款。Edge 以 **MV-CS050-10GC-PRO** 一列为准。
+[海康机器人原厂规格书（PDF）](https://www.hikrobotics.com/en2/source/vision/document/2026/11/8/MV-CS050-10GMGC-PRO_GigE_Area_Scan_Camera_datasheet_20250228_5101.pdf) 同时列出黑白 GM 和彩色 GC 两款。Edge 以 **MV-CS050-10GC-PRO** 一列为准。
 
 | 项目 | 规格与开发约定 |
 | --- | --- |
@@ -17,11 +19,11 @@
 
 ### 双机网线同步
 
-**选型结论（2026-11-27）。** 保留 TL-SE2106P 用于 PoE 供电，以及图像、PTP 和触发报文的二层转发。普联公开规格未列出 PTP 主时钟功能。两台相机须锁定到同一时钟，可由支持主时钟的相机担任 `Master`，另一台作为 `Slave`；如果两台只能作从钟，则由同一局域网内的 PTP 主时钟授时。海康的型号规格书列有 GigE Vision 2.0，尚未查到点名 MV-CS050-10GC-PRO 及交付固件、确认可在指定未来时刻曝光的原厂说明。[普联官方规格](https://www.tp-link.com.cn/product_3153.html?v=specification) · [海康型号规格书](hardware/MV-CS050-10GMGC-PRO-datasheet-20210115.pdf)
+**选型结论（2026-11-27）。** 保留 TL-SE2106P 用于 PoE 供电，以及图像、PTP 和触发报文的二层转发。普联公开规格未列出 PTP 主时钟功能。两台相机须锁定到同一时钟，可由支持主时钟的相机担任 `Master`，另一台作为 `Slave`；如果两台只能作从钟，则由同一局域网内的 PTP 主时钟授时。海康的型号规格书列有 GigE Vision 2.0，尚未查到点名 MV-CS050-10GC-PRO 及交付固件、确认可在指定未来时刻曝光的原厂说明。[普联官方规格](https://www.tp-link.com.cn/product_3153.html?v=specification) · [海康型号规格书](https://www.hikrobotics.com/en2/source/vision/document/2026/11/8/MV-CS050-10GMGC-PRO_GigE_Area_Scan_Camera_datasheet_20250228_5101.pdf)
 
 | 依据 | 已核实的内容 |
 | --- | --- |
-| 海康 MVS 操作说明 | 《GigE Area Scan Camera User Manual》V5.0.0 第 14.4 节 **Action Command**（印刷页 125–126，PDF 第 135–136 页）适用于支持 Action Control 的设备。在 MVS 中开启 `GEV IEEE 1588` 对时，将触发源设为 `Action 1`，再到 `Tool → GigE Vision Action Command` 勾选 `Scheduled`，选择基准相机并设置提前量。`Periodically Send` 仅控制主机的发令周期。[本地手册 §14.4](hardware/UD44719B-GigE-Area-Scan-Camera-User-Manual-V5.0.0.pdf#page=135) · [海康官网手册 §14.4](https://www.hikrobotics.com/en2/source/vision/document/2026/11/8/UD44719B_GigE_Area_Scan_Camera_User_Manual_V5.0.0_20251107_6014.pdf#page=135) |
+| 海康 MVS 操作说明 | 《GigE Area Scan Camera User Manual》V5.0.0 第 14.4 节 **Action Command**（印刷页 125–126，PDF 第 135–136 页）适用于支持 Action Control 的设备。在 MVS 中开启 `GEV IEEE 1588` 对时，将触发源设为 `Action 1`，再到 `Tool → GigE Vision Action Command` 勾选 `Scheduled`，选择基准相机并设置提前量。`Periodically Send` 仅控制主机的发令周期。[海康官网手册 §14.4](https://www.hikrobotics.com/en2/source/vision/document/2026/11/8/UD44719B_GigE_Area_Scan_Camera_User_Manual_V5.0.0_20251107_6014.pdf#page=135) |
 | 海康 MVS SDK 示例 | MVS 4.0 的 .NET 开发手册附录 B.9 提供 C# 示例 `Grab_ActionCommand`。示例用 `bActionTimeEnable = 0` 发送立即广播。按第 5.1.1 节，预定触发须设为 `1`，并以设备时钟的计时单位填写未来的 `nActionTime`。示例未指定相机型号。[SDK 手册与示例（公开镜像）](https://manuals.plus/m/db2a7713c4110ba0536f07b70b09e39bc57b4efa0758ac13afce594cd8c2724c) · [海康 MVS 官方下载](https://www.hikrobotics.com/en/machinevision/service/download/?module=0) |
 | 同型号公开实测 | 第三方作者报告两台 MV-CS050-10GC-PRO 的采集时间差约 0.1–1 ms。其触发报文仅含设备键、组键和组掩码，采用立即广播。该报告未给出 TL-SE2106P 上双路 1080p30 的曝光中点偏差。[双机实测记录](https://github.com/QuintinUmi/hikcamera_ros_driver2/blob/a2c67172ac65e930bdaf1b077491b7b701637f46/readme.md#L7-L10) · [触发报文源码](https://github.com/QuintinUmi/hikcamera_ros_driver2/blob/a2c67172ac65e930bdaf1b077491b7b701637f46/lib/GigEVisionTools.cpp#L104-L127) |
 
@@ -33,7 +35,7 @@
 
 ### 双机试拍镜头
 
-**A、B 两个机位各用一台 MV-CS050-10GC-PRO 和一只 MVL-KF0618M-12MPE，合计两只镜头。** 这款 6 mm 定焦镜头用于小场或半场训练区的首轮试拍，让两个角度都能看到同一次传球。相机与镜头均为 C 接口，可直接安装。相机有效成像面对角线约 11.0 mm，镜头标称像圈直径 17.6 mm，可覆盖居中 1080p 裁切和完整的 2448 × 2048 画面。[镜头中文规格书（仓库 PDF）](hardware/MVL-KF0618M-12MPE-datasheet-20221022-zh.pdf) · [海康机器人原件](https://www.hikrobotics.com/cn2/source/vision/document/2023/1/4/MVL-KF0618M-12MPE_20221022.pdf)
+**A、B 两个机位各用一台 MV-CS050-10GC-PRO 和一只 MVL-KF0618M-12MPE，合计两只镜头。** 这款 6 mm 定焦镜头用于小场或半场训练区的首轮试拍，让两个角度都能看到同一次传球。相机与镜头均为 C 接口，可直接安装。相机有效成像面对角线约 11.0 mm，镜头标称像圈直径 17.6 mm，可覆盖居中 1080p 裁切和完整的 2448 × 2048 画面。[海康机器人镜头中文规格书（原厂 PDF）](https://www.hikrobotics.com/cn2/source/vision/document/2023/1/4/MVL-KF0618M-12MPE_20221022.pdf)
 
 **取景估算。** 首测按居中原生 1920 × 1080、1×1 采样计算。3.45 µm 像元对应 6.624 mm 的有效画面宽度，按 6 mm 标称焦距估算，水平视角约 58°。原厂表中的 104.9° 对应 14.14 mm 宽的像面。下表按画面中央、垂直于光轴的平面和直径 0.22 m 的足球估算。
 
@@ -72,7 +74,7 @@
 | 交换机至 Mac 网线 | Cat6 成品跳线，1–3 米 | 1 根 | 10–25 | 10–25 | 配件预算。 |
 | **合计** | | | | **8,847–11,842** | 运费、开票及现场加长线缆按实际订单结算。 |
 
-**到货适配。** 镜筒直径 66 mm，镜头和机身的标称长度合计约 120 mm。为调节旋钮、托板和网线弯头留量，询价时建议按罩内可用净空至少长 180 × 宽 90 × 高 90 mm 选型。请商家提供净尺寸、前窗尺寸和底座孔位图，按相机机械图配安装板，并以实物检查画面四角及支架锁紧后的稳定性。户外布线长度按场边实际走线路径复尺。[相机机械图](hardware/MV-CS050-10GMGC-PRO-datasheet-20210115.pdf) · [镜头尺寸图](hardware/MVL-KF0618M-12MPE-datasheet-20221022-zh.pdf)
+**到货适配。** 镜筒直径 66 mm，镜头和机身的标称长度合计约 120 mm。为调节旋钮、托板和网线弯头留量，询价时建议按罩内可用净空至少长 180 × 宽 90 × 高 90 mm 选型。请商家提供净尺寸、前窗尺寸和底座孔位图，按相机机械图配安装板，并以实物检查画面四角及支架锁紧后的稳定性。户外布线长度按场边实际走线路径复尺。[相机机械图](https://www.hikrobotics.com/en2/source/vision/document/2026/11/8/MV-CS050-10GMGC-PRO_GigE_Area_Scan_Camera_datasheet_20250228_5101.pdf) · [镜头尺寸图](https://www.hikrobotics.com/cn2/source/vision/document/2023/1/4/MVL-KF0618M-12MPE_20221022.pdf)
 
 **上联与触发配件。** 两路未压缩 1080p30 Bayer RG 8 的图像净流量约 0.995 Gbit/s，千兆上联计入封包开销即超出线速，采购按 2.5GbE 上联。下单前请供应商用交付固件按双机条件试拍并提供记录。若改用 Line 0 外部硬触发，另行核算触发源和两路线缆。[双路 1080p30 验收条件](#双路-1080p30-验收条件)
 
