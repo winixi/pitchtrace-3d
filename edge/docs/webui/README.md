@@ -1,8 +1,6 @@
 # PitchTrace Edge Web UI
 
-**实时监控界面** - 完整的 WebSocket 实时推送系统
-
----
+本地设备监控与采集控制界面。核对日期：2026-12-02。当前软件行为以 `WebUICommand.swift`、`SystemMonitor.swift` 和浏览器资源源码为准；阶段报告中的手工估算不作为当前性能承诺。
 
 ## ⚡ 快速开始
 
@@ -16,65 +14,19 @@ open http://127.0.0.1:8765
 
 ---
 
-## ✨ 核心特性
+## 当前能力与边界
 
-- 🚀 **WebSocket 实时推送** - <100ms 延迟
-- 🔄 **自动重连** - 指数退避策略
-- 📉 **HTTP 降级** - 永不掉线
-- 🎨 **连接状态可视化** - 绿/黄/红指示器
-- 📦 **单文件部署** - 22KB，零依赖
-- ✅ **生产就绪** - 38/38 测试通过
+- Swift/Swifter HTTP 服务、单页监控界面及 WebSocket 状态推送。
+- 后台约每秒汇总一次状态，有变化时广播；前端重连失败后可改用 5 秒 HTTP 轮询。这是代码中的调度间隔，不是端到端延迟保证。
+- 采集开始／结束控制、处理暂停／恢复、机位预览、推理积压、待上传数及整机 CPU／内存采样。
+- 默认监听 `127.0.0.1:8765`。当前控制接口没有身份验证；局域网部署边界见下方安全说明。
+- 帧率和曝光偏差不在当前采集状态文件中，不能当作已经接入的实测指标；GPU 指标仍待实现。
 
----
+未保留独立测量依据的“低于 100 ms 延迟”“节省 50–90% 带宽”“CPU 低于 0.1%”“50 KB 内存”“永不掉线”和“生产就绪”结论不作为当前声明。实际表现需在具体版本、设备、数据源和负载下测量。
 
-## 🏗️ 架构
+## 数据来源
 
-```
-浏览器 (22KB HTML)
-    ↓ WebSocket
-服务器 (Swifter)
-    ↓ Actor
-SystemMonitor
-    ↓ 读取
-capture 输出目录 (health.json、raw/<机位>/<周期>/status.json、已封口 .m4s)
-    ↕ 开始：启动 `pitchtrace-edge capture`；结束：写入 STOP 标记
-```
-
----
-
-## 📊 性能
-
-| 指标 | 值 |
-|-----|-----|
-| 更新延迟 | <100ms |
-| 带宽节省 | 50-90% |
-| CPU 占用 | <0.1% |
-| 内存占用 | 50KB |
-| 文件大小 | 22KB |
-
----
-
-## 🎯 使用场景
-
-### 场景 1: 正常监控
-```
-[● WebSocket] Match: match-123 | State: active | Disk: 450GB / 2TB
-```
-✅ 实时更新，<100ms 延迟
-
-### 场景 2: 断线重连
-```
-[● Reconnecting (1)...] → 1s → [● WebSocket]
-```
-✅ 自动恢复，无需手动刷新
-
-### 场景 3: HTTP 降级
-```
-[● HTTP Polling] Match: match-123 | ...
-```
-✅ 功能正常，仅延迟 5 秒
-
----
+`SystemMonitor` 读取 capture 输出根目录的 `health.json`、`raw/<机位>/<周期>/status.json` 及已封口媒体。指定 `--run-dir` 时还读取 stream-match 的处理状态。缺少数据或未采集的指标保持缺测，不用示例数值代替现场测量。
 
 ## 📖 文档
 
@@ -107,17 +59,17 @@ curl http://127.0.0.1:8765/api/status  # → JSON
 
 ```bash
 # 指定监听地址
-swift run pitchtrace-edge web-ui --bind 0.0.0.0:8765
+swift run --package-path edge pitchtrace-edge web-ui --bind 0.0.0.0:8765
 
 # 只读监控一个采集目录（capture 的输出根目录）
-swift run pitchtrace-edge web-ui --match-dir /path/to/session
+swift run --package-path edge pitchtrace-edge web-ui --match-dir /path/to/session
 # 监控并允许场务开始／结束采集
-swift run pitchtrace-edge web-ui --match-dir /path/to/session --capture-config cameras.json
+swift run --package-path edge pitchtrace-edge web-ui --match-dir /path/to/session --capture-config cameras.json
 # 同时显示 stream-match 的推理积压与待上传数
-swift run pitchtrace-edge web-ui --match-dir /path/to/session --capture-config cameras.json --run-dir /path/to/stream-run
+swift run --package-path edge pitchtrace-edge web-ui --match-dir /path/to/session --capture-config cameras.json --run-dir /path/to/stream-run
 
 # 显示帮助
-swift run pitchtrace-edge web-ui --help
+swift run --package-path edge pitchtrace-edge web-ui --help
 ```
 
 ---
@@ -160,24 +112,9 @@ swift run pitchtrace-edge web-ui --help
 [● Reconnecting (N)...] ← 重连中 (黄色)
 ```
 
-### 相机卡片
-```
-┌─────────────────────────────┐
-│ Camera A        [✓ ACTIVE]  │
-│ Frame Rate:      29.97 fps  │
-│ Frame Count:     12,543     │
-│ ...                         │
-└─────────────────────────────┘
-```
+### 机位与告警
 
-### 告警列表
-```
-⚠ Camera B disconnected (红色)
-⚠ Queue depth exceeded (黄色)
-ℹ Calibration updated (蓝色)
-```
-
----
+机位卡片和告警以 `/api/status` 返回的观测为准。当前未采集的帧率、曝光偏差保持缺测；历史界面草图中的示例值不作为实际测量。
 
 ## 🔐 安全
 
@@ -186,7 +123,7 @@ swift run pitchtrace-edge web-ui --help
 - ⚠️ 无身份验证
 - ⚠️ 无加密 (ws://)
 
-**生产部署**:
+**进一步部署前需要实现并验证的事项**：
 1. 使用 Nginx/Caddy 反向代理
 2. 终止 TLS (wss://)
 3. 添加 JWT 认证
@@ -199,7 +136,7 @@ swift run pitchtrace-edge web-ui --help
 - Session-UUID 映射缺失（60 秒超时清理）
 - 广播无确认机制（重连发送完整状态）
 - 无消息队列（短暂断线丢失更新）
-- 单进程限制（支持 100+ 客户端）
+- 单进程实现；并发客户端容量尚无保留的负载测试结果。
 
 ---
 
@@ -218,50 +155,17 @@ swift run pitchtrace-edge web-ui --help
 
 ---
 
-## 📊 项目统计
+## 验证记录与历史材料
 
-| 指标 | 值 |
-|-----|-----|
-| 总耗时 | 7 小时 |
-| 代码行数 | ~1,290 行 |
-| 测试用例 | 38 个 |
-| 文档页数 | ~40 页 |
-| 完成度 | 100% |
+当前测试结果以实际运行日志为准。历史阶段中的测试数量、代码行数和工时不作为当前版本的测量结论；当前实现仍有上方列出的限制。
 
----
+- [Kiro 开发说明（英文）](../../../docs/KIRO_DEVELOPMENT.md)
+- [Kiro 开发说明（中文）](../../../docs/KIRO_DEVELOPMENT.zh-CN.md)
+- [历史阶段报告](history/summary-three-phases.md)：保留开发过程背景，其中样例数据、手工估算与当时测试结果不能直接当作当前性能保证。
 
-## 🎉 状态
+从仓库根目录运行测试与帮助命令：
 
-**✅ 生产就绪**
-
-- Phase 1: ✅ HTTP 服务器 + 前端
-- Phase 2: ✅ 实时数据集成
-- Phase 3: ✅ WebSocket 推送（服务端）
-- Phase 3.5: ✅ WebSocket 前端集成
-
-**最后更新**: 2026-11-27  
-**版本**: 1.0.0  
-**测试**: 38/38 通过  
-
----
-
-## 📞 支持
-
-**问题排查**:
-- 检查服务器进程: `ps aux | grep pitchtrace-edge`
-- 检查端口: `lsof -i:8765`
-- 查看日志: `tail -f /tmp/webui-*.log`
-
-**验证功能**:
-```bash
-./edge/scripts/webui/verify-webui.sh
+```sh
+swift test --package-path edge --disable-xctest
+swift run --package-path edge pitchtrace-edge web-ui --help
 ```
-
-**查看文档**:
-```bash
-cat final-delivery.md
-```
-
----
-
-**🏆 PitchTrace Edge Web UI - 完整交付！**

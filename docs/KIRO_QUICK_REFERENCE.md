@@ -1,234 +1,47 @@
-# Kiro Configuration Quick Reference
+# Kiro configuration quick reference
 
-Fast lookup for Kiro's `.kiro/` directory structure and usage patterns in this project.
+[English development record](KIRO_DEVELOPMENT.md) | [中文开发记录](KIRO_DEVELOPMENT.zh-CN.md)
 
-## Directory Structure
+Reviewed on December 2, 2026. This guide describes checked-in configuration and verification commands; it is not a transcript of agent executions or evidence that every configured hook ran.
 
-```
-.kiro/
-├── steering/          # Always-loaded context (project knowledge)
-│   ├── product.md     # What's implemented vs. in-design
-│   ├── structure.md   # Repository layout & key files
-│   ├── tech.md        # Build/test commands
-│   ├── protocol.md    # Data contracts (v1/v2)
-│   ├── testing.md     # Test requirements
-│   └── commit.md      # Commit message format
-├── agents/            # Scoped sub-agents with permissions
-│   ├── edge-dev.md    # Swift/Edge work (edge/** only)
-│   └── live-web-dev.md # Node/frontend work (live/** only)
-├── hooks/             # Event-triggered automation
-│   ├── test-on-protocol-change.json
-│   ├── rebuild-on-server-source-change.json
-│   └── test-on-edge-swift-change.json
-└── skills/            # Multi-step reusable procedures
-    └── release-checklist/
-        └── SKILL.md   # Full build & verification checklist
-```
+## Files and intended roles
 
-## When to Use What
+| Path | Intended use |
+| --- | --- |
+| `.kiro/steering/product.md` | Product scope and implementation status. Consult the current source and root `AGENTS.md` when status differs. |
+| `.kiro/steering/structure.md` | Directories, module responsibilities, and important source paths. |
+| `.kiro/steering/tech.md` | Runtime requirements and build/test commands. |
+| `.kiro/steering/protocol.md` | Coordinates, time units, identity, missing observations, and versioned contracts. |
+| `.kiro/steering/testing.md` | Verification expectations by subsystem. |
+| `.kiro/steering/commit.md` | Chinese commit-message conventions. |
+| `.kiro/agents/edge-dev.md` | Swift/Python Edge role and configured file/shell rules. |
+| `.kiro/agents/live-web-dev.md` | Browser/gateway role and configured file/shell rules. |
+| `.kiro/hooks/test-on-protocol-change.json` | Requests web tests after selected protocol/playback sources are saved. |
+| `.kiro/hooks/rebuild-on-server-source-change.json` | Requests gateway tests and `server.cjs` regeneration after `.mjs` changes. |
+| `.kiro/hooks/test-on-edge-swift-change.json` | Requests Swift tests after Edge Swift source changes. |
+| `.kiro/skills/release-checklist/SKILL.md` | Describes the build, test, generated-artifact, and optional integration checklist. |
 
-| Need | Use | Example |
-|------|-----|---------|
-| Kiro forgets project-specific commands | Add to `steering/tech.md` | `swift test --package-path edge --disable-xctest` |
-| Kiro assumes unimplemented features exist | Update `steering/product.md` status table | Mark "⏳ 设计中" vs "✅ 已实现" |
-| Repeatedly remind "run tests after change" | Create a hook | `test-on-protocol-change.json` |
-| Keep work scoped to Edge vs. Live | Use specialized agent | `@edge-dev` for Swift work |
-| Multi-step release procedure | Encode as skill | `/release-checklist` command |
-| Prevent accidental `server.cjs` edits | Hook on `.mjs` save | `rebuild-on-server-source-change.json` |
+## How to verify the configuration
 
-## Common Commands
+Read the actual files under [`.kiro/`](../.kiro/). Hook JSON contains `PostFileSave` matchers and agent prompts. These are instructions requesting work, not standalone test runners. Product/version support, loading, permission behavior, and hook delivery must be checked in the active Kiro session.
 
-### Invoke Specialized Agents
+Configured role names and permission rules do not prove that the role was invoked for a particular commit. Use session logs for tool attribution and test/build logs for execution results.
 
-```bash
-# Work on Edge (Swift/Python)
-@edge-dev <your request>
+## Commands from the repository root
 
-# Work on Live (Node/TypeScript/frontend)
-@live-web-dev <your request>
-```
-
-### Activate Skills
-
-```bash
-# Run full release checklist
-/release-checklist
-
-# Or just mention it
-准备发布，检查构建产物
-```
-
-### Build & Test (from steering/tech.md)
-
-```bash
-# Edge
+```sh
 swift build --package-path edge
 swift test --package-path edge --disable-xctest
-
-# Live Web
-cd live/web && npm ci && npm test && npm run build
-
-# Live Server
-cd live/server && npm ci && npm test && npm run build
+npm test --prefix live/web
+npm run build --prefix live/web
+npm test --prefix live/server
+npm run build --prefix live/server
 ```
 
-## Hook Triggers
+The local v2 gateway needs Node.js 22.13+. See [Edge setup](../edge/README.md) for Python/media dependencies and the Swift Testing plugin-path workaround. Install each Node project's locked dependencies with `npm ci` in its own directory when needed.
 
-| File Pattern | Hook | Action |
-|-------------|------|--------|
-| `live/web/src/(protocol\|live-frame\|match\|receiver\|archive)\.js` | test-on-protocol-change | Reminds to run `npm test` in `live/web` |
-| `live/server/.*\.mjs` | rebuild-on-server-source-change | Reminds to `npm test && npm run build` |
-| `edge/Sources/PitchTraceEdge/.*\.swift` | test-on-edge-swift-change | Reminds to run Swift tests |
+`live/web/dist/index.html` and `live/server/server.cjs` are generated outputs. Rebuild the relevant project after source changes, inspect the diff, and record the checks actually run. Avoid reporting sample test counts, invented execution transcripts, or development-speed percentages as measured results.
 
-## Agent Permissions Summary
+## Commit evidence
 
-### edge-dev
-- ✅ Read: `**`
-- ✅ Write: `edge/**`, `.kiro/**`
-- ❓ Write: `**` (asks first)
-- ❌ Write: `**/.env*`, `edge/.build/**`
-- ✅ Shell: `swift`, `python3`, `ffprobe`, `git status/diff/log`
-- ❌ Shell: `rm -rf`, `git push`, `git reset --hard`, `git clean`
-
-### live-web-dev
-- ✅ Read: `**`
-- ✅ Write: `live/**`, `.kiro/**`
-- ❓ Write: `**` (asks first)
-- ✅ Shell: `node`, `npm`, `curl`, `git status/diff/log`
-- ❌ Shell: `rm -rf`, `npm publish`, `git push`
-
-## Steering File Purposes
-
-| File | Contains | Why It Matters |
-|------|----------|----------------|
-| `product.md` | Implementation status table, user roles | Prevents false assumptions about what exists |
-| `structure.md` | Directory tree, key file paths, module boundaries | Direct navigation without search |
-| `tech.md` | Exact build commands with all flags | Avoids linker errors, missing flags |
-| `protocol.md` | v1/v2 contract fields, versioning rules | Prevents breaking changes |
-| `testing.md` | Per-module test requirements | Enforces verification before "done" |
-| `commit.md` | Chinese format, scope prefixes | Consistent git history |
-
-## Real-World Usage Patterns
-
-### Pattern 1: Protocol Change
-```
-User: 给 v2 场景加球队字段
-Kiro:
-1. Reads protocol.md → understands v2 structure
-2. Edits live/web/src/live-frame.js
-3. Hook fires → runs npm test
-4. Tests fail → fixes bugs
-5. Re-runs tests → all pass
-6. Edits live/server/scene-protocol.mjs
-7. Hook fires → runs npm test && npm run build
-8. Reports completion with both source & artifact updated
-```
-
-### Pattern 2: Scoped Work
-```
-User: @edge-dev 添加曝光审计
-Kiro (as edge-dev agent):
-1. Only loads edge/ context
-2. Creates edge/Sources/PitchTraceEdge/ExposureAudit.swift
-3. Saves file → hook fires
-4. Runs swift test --package-path edge --disable-xctest
-5. Cannot touch live/ files (permission denied)
-```
-
-### Pattern 3: Release Preparation
-```
-User: /release-checklist
-Kiro (loads skill):
-1. Builds Edge → swift build & test
-2. Builds Live Web → npm test & build
-3. Builds Live Server → npm test & build
-4. Runs v2 integration tests with curl
-5. Checks implementation status table
-6. Reports changed artifacts
-7. Suggests commit message
-```
-
-## Troubleshooting
-
-| Problem | Cause | Solution |
-|---------|-------|----------|
-| Kiro uses `swift test` without flags | Not in steering | Add full command to `tech.md` |
-| Kiro assumes feature X exists | Status table outdated | Update `product.md` table |
-| Forgot to run tests after change | No hook | Create hook for file pattern |
-| Kiro suggests out-of-scope changes | No agent boundary | Use `@edge-dev` or `@live-web-dev` |
-| Multi-step task incomplete | No checklist | Encode as skill |
-
-## Adding Your Own Configuration
-
-### New Steering File
-
-```markdown
----
-inclusion: always
----
-# Your Content
-
-This file is loaded in every conversation.
-```
-
-### New Hook
-
-```json
-{
-  "version": "v1",
-  "hooks": [
-    {
-      "name": "your-hook-name",
-      "trigger": "PostFileSave",
-      "matcher": "path/pattern/.*\\.ext$",
-      "action": {
-        "type": "agent",
-        "prompt": "Instruction to Kiro after this file saves"
-      }
-    }
-  ]
-}
-```
-
-### New Agent
-
-```markdown
----
-name: your-agent
-description: What this agent does
-tools: ["read", "write", "shell"]
-permissions:
-  rules:
-    - capability: fs_write
-      match: ["your/scope/**"]
-      effect: allow
----
-
-Agent instructions here
-```
-
-### New Skill
-
-```markdown
----
-name: your-skill
-description: When to use this skill
----
-
-# Your Skill Name
-
-Step-by-step procedure
-```
-
-## Best Practices from This Project
-
-1. **Steering = Knowledge**: Put project invariants here, not in conversation
-2. **Hooks = Automation**: Automate routine checks (tests, builds, verifications)
-3. **Agents = Boundaries**: Keep subsystems isolated with scoped permissions
-4. **Skills = Procedures**: Encode complex multi-step tasks once
-
-## References
-
-- Full case study: `KIRO_DEVELOPMENT.md` (English) / `KIRO_DEVELOPMENT.zh-CN.md` (Chinese)
-- Project context: `AGENTS.md` (agent-facing project guide)
-- Configuration directory: `.kiro/` (steering, agents, hooks, skills)
+Configuration was introduced in `f5cfc60` (November 24, 2026) and revised in `72ef4fc` (November 26, 2026). The Edge Web UI implementation sequence is documented with source commits in the [development record](KIRO_DEVELOPMENT.md). A configuration commit is not evidence of a business-logic change or a successful release build.

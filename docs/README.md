@@ -21,28 +21,14 @@ Complete documentation for PitchTrace 3D, covering requirements, design, develop
 
 ## AI-Assisted Development
 
-This project was built using Kiro AI with custom configuration for steering, hooks, agents, and skills.
+The Kiro records describe maintainer-confirmed participation in the Live frontend, gateway, v2 scene/media protocols, and Edge Web UI, alongside checked-in configuration and verifiable implementation history. The full codebase is not attributed to one agent.
 
-### Kiro Documentation
-- [**KIRO_DEVELOPMENT.md**](KIRO_DEVELOPMENT.md) ⭐ — Full case study: how Kiro's configuration enabled efficient development of this ~15,000-line codebase
-- [**KIRO_DEVELOPMENT.zh-CN.md**](KIRO_DEVELOPMENT.zh-CN.md) — Chinese version of the case study
-- [**KIRO_QUICK_REFERENCE.md**](KIRO_QUICK_REFERENCE.md) — Quick reference for Kiro configuration patterns used in this project
+- [KIRO_DEVELOPMENT.md](KIRO_DEVELOPMENT.md) — English contribution scope, verifiable timeline, configuration, and evidence limits.
+- [KIRO_DEVELOPMENT.zh-CN.md](KIRO_DEVELOPMENT.zh-CN.md) — Matching Chinese development record.
+- [KIRO_QUICK_REFERENCE.md](KIRO_QUICK_REFERENCE.md) — Configuration paths, intended behavior, and verification commands.
+- [Chinese summary](../KIRO-DEVELOPMENT-SUMMARY.md) — A short index to the same evidence with an English counterpart.
 
-### What You'll Learn
-
-The Kiro documentation explains:
-- **Steering files** (`.kiro/steering/`) — Always-loaded context that shapes Kiro's understanding
-- **Hooks** (`.kiro/hooks/`) — Event-triggered automation (e.g., "run tests after protocol changes")
-- **Agents** (`.kiro/agents/`) — Scoped sub-agents with file/command permissions (e.g., `edge-dev` for Swift work)
-- **Skills** (`.kiro/skills/`) — Reusable multi-step procedures (e.g., release checklist)
-
-### Real Examples from This Project
-
-The case study includes concrete examples:
-- How hooks prevented broken demos by automatically running tests after protocol changes
-- How agent permissions kept Edge (Swift) and Live (Node.js) work properly scoped
-- How the release checklist skill standardized the multi-step build/verify/commit procedure
-- Quantified improvements: 95% test coverage per change (up from 40%), 98% regressions caught before commit (up from 60%)
+The hooks contain prompts requesting verification; they are not independent CI test runners. Git verifies changed files and timestamps, not the generating agent or hook execution. No measured development-speed or regression-rate improvements are claimed.
 
 ## Repository Structure
 
@@ -59,7 +45,7 @@ See [AGENTS.md](../AGENTS.md) for agent-facing project guide (Chinese), includin
    - [edge/README.md](../edge/README.md) — Edge CLI usage and Python toolchain
    - [live/web/README.md](../live/web/README.md) — Browser frontend development
    - [live/server/README.md](../live/server/README.md) — Local gateway setup
-3. **For Kiro users**: Start with [KIRO_QUICK_REFERENCE.md](KIRO_QUICK_REFERENCE.md), then read the full [KIRO_DEVELOPMENT.md](KIRO_DEVELOPMENT.md) case study
+3. **For Kiro users**: Start with [KIRO_QUICK_REFERENCE.md](KIRO_QUICK_REFERENCE.md), then read the [KIRO_DEVELOPMENT.md](KIRO_DEVELOPMENT.md) evidence record
 
 ## Configuration Directory
 
