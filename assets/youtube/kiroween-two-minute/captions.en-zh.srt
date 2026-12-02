@@ -1,0 +1,169 @@
+1
+00:00:00,440 --> 00:00:02,559
+One pass. Two fixed views.
+同一脚传球，两个固定视角。
+
+2
+00:00:02,982 --> 00:00:06,850
+Here’s the eight-camera workflow we’re designing for match day.
+这就是我们正在设计的八机位比赛日流程。
+
+3
+00:00:07,528 --> 00:00:09,615
+Keep the original four cameras.
+保留原有四台相机。
+
+4
+00:00:09,919 --> 00:00:13,996
+Mount one more outside each corner flag, facing into the pitch.
+在每面角旗外侧各加一台，朝向场内。
+
+5
+00:00:14,163 --> 00:00:16,439
+All eight stay fixed throughout the match.
+八台相机在比赛中始终固定。
+
+6
+00:00:16,944 --> 00:00:20,825
+For a 3D position, two cameras need to see the same target
+要测出三维位置，两台相机需要看清同一目标，
+
+7
+00:00:20,825 --> 00:00:22,202
+from different angles.
+并从不同角度观测。
+
+8
+00:00:22,691 --> 00:00:26,464
+Use a common trigger and record a flash to check the timing.
+用共同触发源让相机同时曝光，再拍一次闪光检查对时。
+
+9
+00:00:27,300 --> 00:00:28,999
+Calibrate each lens,
+标定每支镜头，
+
+10
+00:00:28,999 --> 00:00:31,744
+then match the pitch markings to points you’ve measured.
+再将画面里的场线标记与场上实测点对应。
+
+11
+00:00:32,358 --> 00:00:35,707
+PitchTrace Edge groups them by exposure timestamp.
+PitchTrace Edge 按曝光时间戳将画面分组。
+
+12
+00:00:36,533 --> 00:00:39,185
+Each group contains views of one instant.
+每组都保留同一瞬间的多个视角。
+
+13
+00:00:39,711 --> 00:00:42,918
+The first analysis maps everyone on the field.
+第一路分析绘出所有在场人员的位置。
+
+14
+00:00:43,350 --> 00:00:45,806
+For players, it identifies the team
+对球员，它还识别所属球队，
+
+15
+00:00:45,806 --> 00:00:48,213
+and reads the shirt number when visible.
+并在号码清晰时读号。
+
+16
+00:00:48,662 --> 00:00:52,368
+The second analysis recognizes actions across frames.
+第二路分析从连续画面中识别人物动作。
+
+17
+00:00:52,517 --> 00:00:56,287
+Here, the standing foot plants and the kicking leg swings through.
+看，支撑脚落地，踢球腿摆过。
+
+18
+00:00:56,440 --> 00:00:57,632
+That’s a shot.
+这是一次射门。
+
+19
+00:00:58,179 --> 00:01:01,018
+The third analysis tracks the ball in 3D.
+第三路分析跟踪足球的三维轨迹。
+
+20
+00:01:01,738 --> 00:01:03,600
+You can try the viewer today.
+现在就能试用观赛端。
+
+21
+00:01:04,298 --> 00:01:08,535
+Start the local gateway, open Live, and choose Local sample.
+启动本地网关，打开“直播”，选择“本机试播”。
+
+22
+00:01:08,794 --> 00:01:11,050
+Freeze the play as the pass arrives.
+传球到达时，点“定格”。
+
+23
+00:01:12,654 --> 00:01:15,237
+Move the virtual camera to see who’s free,
+移动虚拟机位，看看谁在空位，
+
+24
+00:01:15,237 --> 00:01:17,744
+then select Resume live to catch up.
+再点“返回直播”跟上比赛。
+
+25
+00:01:20,276 --> 00:01:23,575
+Here’s a goal from the built-in match. Nine scores.
+这是内置比赛里的一粒进球。9 号得分。
+
+26
+00:01:24,331 --> 00:01:27,536
+Wind back to the tackle and look across the pitch.
+回到铲球前，看看球场另一侧。
+
+27
+00:01:28,211 --> 00:01:31,326
+Seven has drawn the defender in. Watch nine.
+7 号吸引了防守队员。注意看 9 号。
+
+28
+00:01:32,804 --> 00:01:35,268
+He’s moving before the ball comes loose.
+球还没脱离争抢，他已经开始跑了。
+
+29
+00:01:36,742 --> 00:01:40,244
+Play it at half speed and follow his run into the finish.
+用半速回放，跟着他跑到射门那一刻。
+
+30
+00:01:41,804 --> 00:01:44,019
+Remember how we lined up the frames?
+还记得我们怎样对齐各路画面吗？
+
+31
+00:01:44,677 --> 00:01:49,050
+Open the two-camera test archive and pause at twenty-five seconds.
+打开双机位测试归档，在第 25 秒暂停。
+
+32
+00:01:49,397 --> 00:01:51,721
+Switch from camera A to camera B.
+从 A 路切到 B 路。
+
+33
+00:01:52,182 --> 00:01:55,209
+The view changes. The match clock stays still.
+画面换了，比赛时钟仍停在原处。
+
+34
+00:01:55,896 --> 00:01:58,608
+Try the 3D viewer through the link below.
+点击下方链接，亲自试试三维观赛。

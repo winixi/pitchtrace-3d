@@ -1,0 +1,135 @@
+1
+00:00:00,440 --> 00:00:02,559
+One pass. Two fixed views.
+
+2
+00:00:02,982 --> 00:00:06,850
+Here’s the eight-camera workflow we’re designing for match day.
+
+3
+00:00:07,528 --> 00:00:09,615
+Keep the original four cameras.
+
+4
+00:00:09,919 --> 00:00:13,996
+Mount one more outside each corner flag, facing into the pitch.
+
+5
+00:00:14,163 --> 00:00:16,439
+All eight stay fixed throughout the match.
+
+6
+00:00:16,944 --> 00:00:20,825
+For a 3D position, two cameras need to see the same target
+
+7
+00:00:20,825 --> 00:00:22,202
+from different angles.
+
+8
+00:00:22,691 --> 00:00:26,464
+Use a common trigger and record a flash to check the timing.
+
+9
+00:00:27,300 --> 00:00:28,999
+Calibrate each lens,
+
+10
+00:00:28,999 --> 00:00:31,744
+then match the pitch markings to points you’ve measured.
+
+11
+00:00:32,358 --> 00:00:35,707
+PitchTrace Edge groups them by exposure timestamp.
+
+12
+00:00:36,533 --> 00:00:39,185
+Each group contains views of one instant.
+
+13
+00:00:39,711 --> 00:00:42,918
+The first analysis maps everyone on the field.
+
+14
+00:00:43,350 --> 00:00:45,806
+For players, it identifies the team
+
+15
+00:00:45,806 --> 00:00:48,213
+and reads the shirt number when visible.
+
+16
+00:00:48,662 --> 00:00:52,368
+The second analysis recognizes actions across frames.
+
+17
+00:00:52,517 --> 00:00:56,287
+Here, the standing foot plants and the kicking leg swings through.
+
+18
+00:00:56,440 --> 00:00:57,632
+That’s a shot.
+
+19
+00:00:58,179 --> 00:01:01,018
+The third analysis tracks the ball in 3D.
+
+20
+00:01:01,738 --> 00:01:03,600
+You can try the viewer today.
+
+21
+00:01:04,298 --> 00:01:08,535
+Start the local gateway, open Live, and choose Local sample.
+
+22
+00:01:08,794 --> 00:01:11,050
+Freeze the play as the pass arrives.
+
+23
+00:01:12,654 --> 00:01:15,237
+Move the virtual camera to see who’s free,
+
+24
+00:01:15,237 --> 00:01:17,744
+then select Resume live to catch up.
+
+25
+00:01:20,276 --> 00:01:23,575
+Here’s a goal from the built-in match. Nine scores.
+
+26
+00:01:24,331 --> 00:01:27,536
+Wind back to the tackle and look across the pitch.
+
+27
+00:01:28,211 --> 00:01:31,326
+Seven has drawn the defender in. Watch nine.
+
+28
+00:01:32,804 --> 00:01:35,268
+He’s moving before the ball comes loose.
+
+29
+00:01:36,742 --> 00:01:40,244
+Play it at half speed and follow his run into the finish.
+
+30
+00:01:41,804 --> 00:01:44,019
+Remember how we lined up the frames?
+
+31
+00:01:44,677 --> 00:01:49,050
+Open the two-camera test archive and pause at twenty-five seconds.
+
+32
+00:01:49,397 --> 00:01:51,721
+Switch from camera A to camera B.
+
+33
+00:01:52,182 --> 00:01:55,209
+The view changes. The match clock stays still.
+
+34
+00:01:55,896 --> 00:01:58,608
+Try the 3D viewer through the link below.

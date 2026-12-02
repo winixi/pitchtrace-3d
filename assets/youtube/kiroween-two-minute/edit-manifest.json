@@ -1,0 +1,91 @@
+{
+  "source": "assets/youtube/matchday-walkthrough-v3/pitchtrace-eight-camera-matchday.en-zh.mp4",
+  "output": "assets/youtube/kiroween-two-minute/pitchtrace-3d-kiroween-2min.en-zh.mp4",
+  "target_duration_seconds": 120,
+  "frames": 3600,
+  "fps": 30,
+  "notes": "按完整英文旁白裁切，保留原有双语字幕、原声和规划标注，后半段保留软件演示。",
+  "segments": [
+    {
+      "source_start": 0.0,
+      "source_end": 7.5,
+      "output_start": 0.0,
+      "output_end": 7.333333333333333,
+      "frames": 220,
+      "speed": 1.0227272727272727,
+      "title": "Introduction"
+    },
+    {
+      "source_start": 8.15,
+      "source_end": 17.75,
+      "output_start": 7.333333333333333,
+      "output_end": 16.7,
+      "frames": 281,
+      "speed": 1.0249110320284696,
+      "title": "Eight fixed cameras"
+    },
+    {
+      "source_start": 26.3,
+      "source_end": 32.2,
+      "output_start": 16.7,
+      "output_end": 22.466666666666665,
+      "frames": 173,
+      "speed": 1.0231213872832374,
+      "title": "Two views for 3D"
+    },
+    {
+      "source_start": 33.15,
+      "source_end": 43.05,
+      "output_start": 22.466666666666665,
+      "output_end": 32.13333333333333,
+      "frames": 290,
+      "speed": 1.0241379310344827,
+      "title": "Synchronize and calibrate"
+    },
+    {
+      "source_start": 53.05,
+      "source_end": 60.55,
+      "output_start": 32.13333333333333,
+      "output_end": 39.46666666666667,
+      "frames": 220,
+      "speed": 1.0227272727272727,
+      "title": "Align exposure timestamps"
+    },
+    {
+      "source_start": 68.15,
+      "source_end": 77.35,
+      "output_start": 39.46666666666667,
+      "output_end": 48.46666666666667,
+      "frames": 270,
+      "speed": 1.022222222222221,
+      "title": "People, teams and jersey numbers"
+    },
+    {
+      "source_start": 83.15,
+      "source_end": 92.85,
+      "output_start": 48.46666666666667,
+      "output_end": 57.93333333333333,
+      "frames": 284,
+      "speed": 1.0246478873239424,
+      "title": "Player actions"
+    },
+    {
+      "source_start": 93.15,
+      "source_end": 96.65,
+      "output_start": 57.93333333333333,
+      "output_end": 61.36666666666667,
+      "frames": 103,
+      "speed": 1.0194174757281553,
+      "title": "Ball trajectory"
+    },
+    {
+      "source_start": 120.0,
+      "source_end": 180.0,
+      "output_start": 61.36666666666667,
+      "output_end": 120.0,
+      "frames": 1759,
+      "speed": 1.023308698123934,
+      "title": "Working software demonstration"
+    }
+  ]
+}

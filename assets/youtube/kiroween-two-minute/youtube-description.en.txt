@@ -1,0 +1,27 @@
+PitchTrace 3D turns football match data into an interactive 3D replay. This two-minute cut introduces the planned eight-camera workflow, then demonstrates the current viewer: freeze play, change camera angles, follow a goal and compare archived camera views at the same match time.
+
+Try the working interactive viewer (no login)
+https://winixi.github.io/pitchtrace-3d/
+
+Source code, setup and Kiro development notes
+https://github.com/winixi/pitchtrace-3d
+
+Kiroween 2026 project
+https://devpost.com/software/pinchangbao
+
+The camera-coverage and Edge-analysis animations describe the planned design. The software demonstration uses a local gateway, a built-in simulated match and a generated two-camera test archive. Field accuracy and sustained target-hardware performance still require validation.
+
+English narration with English and Simplified Chinese subtitles. Edited from the original walkthrough to two minutes.
+
+CHAPTERS
+0:00 Planned camera and analysis workflow
+1:01 Working viewer and local gateway
+1:19 Replay a goal and follow the run
+1:41 Compare archived camera views
+
+CREDITS
+Player, pitch, goal and animation assets adapted through soccerviewer from GameplayFootball by Bastiaan Konings Schuiling and Google Research Football. Head, hair, eyes and neck adapted from the Innerscene / MakeHuman athlete. The viewer uses Three.js.
+https://github.com/winixi/pitchtrace-3d/blob/main/live/web/licenses/CREDITS.txt
+
+English narration synthesized with Kokoro-82M by hexgrad. Original instrumental score and field diagrams created for the original walkthrough.
+https://huggingface.co/hexgrad/Kokoro-82M
