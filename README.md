@@ -11,7 +11,7 @@ PitchTrace 3D is a 3D tracking and replay project for football (soccer) matches.
 
 **[Try the 3D demo](https://winixi.github.io/pitchtrace-3d/)** to watch the built-in 60-second match and explore the player showcase.
 
-[Watch the 3-minute YouTube walkthrough from camera setup to 3D football replay](https://www.youtube.com/watch?v=TOp0HU2Q_LQ).
+[Watch the two-minute Kiroween demo, from the planned camera workflow to the working 3D viewer](https://www.youtube.com/watch?v=7eKhGtz6zi4).
 
 [![Built-in 3D match paused in Director view, with camera controls and an action timeline](assets/pitchtrace-demo.png)](https://winixi.github.io/pitchtrace-3d/)
 
@@ -38,7 +38,7 @@ Expect 40 camera frames in total, zero recording gaps, and 20 scene snapshots in
 
 ## Development with Kiro AI
 
-This project was built using [Kiro](https://kiro.dev), an AI-powered development environment. See [**KIRO_DEVELOPMENT.md**](docs/KIRO_DEVELOPMENT.md) for a detailed case study showing how Kiro's steering files, hooks, specialized agents, and skills enabled efficient development of this ~15,000-line codebase with minimal rework. Quick reference: [KIRO_QUICK_REFERENCE.md](docs/KIRO_QUICK_REFERENCE.md).
+[Kiro](https://kiro.dev) was used to implement and refine the Live frontend, local gateway, v2 scene/media protocols, and Edge Web UI. This participation scope was confirmed by the maintainer; the repository also contains steering documents, scoped development roles, test/rebuild reminder hooks, and a release checklist. See [**KIRO_DEVELOPMENT.md**](docs/KIRO_DEVELOPMENT.md) for the contribution scope, verified commit timeline, and evidence limits. Quick reference: [KIRO_QUICK_REFERENCE.md](docs/KIRO_QUICK_REFERENCE.md). This record does not attribute the entire codebase to Kiro or claim measured productivity gains.
 
 The `.kiro/` configuration directory contains reusable patterns for multi-language projects with independent subsystems.
 

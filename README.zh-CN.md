@@ -11,7 +11,7 @@
 
 **[在线体验 3D 演示](https://winixi.github.io/pitchtrace-3d/)**，观看内置的 60 秒比赛和人物展示。
 
-[在 YouTube 观看 3 分钟产品介绍，了解从机位架设到足球比赛三维回放的流程](https://www.youtube.com/watch?v=TOp0HU2Q_LQ)。
+[在 YouTube 观看两分钟参赛演示，了解从机位规划到实际三维观赛的流程](https://www.youtube.com/watch?v=7eKhGtz6zi4)。
 
 [![内置三维比赛在导播机位暂停时的画面，包含机位控件和动作时间轴](assets/pitchtrace-demo.png)](https://winixi.github.io/pitchtrace-3d/)
 
@@ -38,7 +38,7 @@ python3 -B samples/generate-match.py "$trial_dir/input"
 
 ## 使用 Kiro AI 开发
 
-本项目使用 [Kiro](https://kiro.dev) AI 开发环境构建。详见 [**KIRO_DEVELOPMENT.zh-CN.md**](docs/KIRO_DEVELOPMENT.zh-CN.md) 案例研究，了解 Kiro 的转向文件、钩子、专用代理和技能如何支撑约 15,000 行代码库的高效开发，大幅减少返工。快速参考：[KIRO_QUICK_REFERENCE.md](docs/KIRO_QUICK_REFERENCE.md)（英文）。
+维护者确认 [Kiro](https://kiro.dev) 参与了 Live 前端、网关、v2 场景／媒体协议与 Edge Web UI 的实现和修改。仓库还包含 steering、限定范围的开发角色、测试／重建提示 hooks 和发布清单。详见 [**KIRO_DEVELOPMENT.zh-CN.md**](docs/KIRO_DEVELOPMENT.zh-CN.md) 中的贡献范围、已核实提交时间线和证据边界。快速参考：[KIRO_QUICK_REFERENCE.md](docs/KIRO_QUICK_REFERENCE.md)（英文）。这些记录不将整个代码库归于 Kiro，也不宣称已经测得开发效率提升。
 
 `.kiro/` 配置目录包含可复用的多语言、独立子系统项目模式。
 
